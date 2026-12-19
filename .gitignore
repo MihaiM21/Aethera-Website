@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output and generated files
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+/secrets/
+
+# Deployment and server-local configuration
+.vercel/
+docker-compose.override.yml
+*.local
+
+# Editors and local AI tooling
+.vscode/
+.idea/
+.claude/
+CLAUDE.local.md
+graphify-out/
+
+# Logs and OS files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db

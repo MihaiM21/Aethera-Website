@@ -1,0 +1,25 @@
+.git
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# Never send secrets into the build context
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+
+.claude
+.vscode
+.idea
+graphify-out
+*.log
+README.md
+Dockerfile
+.dockerignore

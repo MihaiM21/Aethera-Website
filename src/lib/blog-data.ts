@@ -1,0 +1,78 @@
+export interface BlogPost {
+  slug: string;
+  title: string;
+  date: string;
+  author: string;
+  readTime: string;
+  category: string;
+  excerpt: string;
+  content: string[];
+}
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "aethera-0-2-multi-server-mesh-previews",
+    title: "Aethera Forge 0.2: Multi-Server Placement, WireGuard Mesh & PR Previews",
+    date: "October 31, 2026",
+    author: "Mihai M. (Turn One)",
+    readTime: "6 min read",
+    category: "Releases",
+    excerpt:
+      "Release 0.2 (and 0.2.1) turns Aethera Forge into a full multi-server platform: role-based placement, remote BuildKit build servers, an agent-managed WireGuard mesh, and pull request preview deployments.",
+    content: [
+      "With Release 0.1 running the Turn One stack in production, the old Coolify VPS was ready to be wiped and joined as server #2. Release 0.2 (followed by 0.2.1) delivers everything required to operate a multi-server fleet cleanly without Kubernetes complexity.",
+      "First, Multi-Server Roles and Automatic Placement: servers can now carry Master, Worker, Build, and Storage roles (while a single-server install with no roles continues to accept everything). Creating an application or service with the server set to 'Automatic' ranks eligible servers by unreserved memory (/placement/suggest), and a new fleet Capacity view highlights reservations, live usage, and over-commit warnings. Workloads also gain High, Normal, and Low priorities mapped to CPU shares and OOM killer scores (oom_score_adj), and can be moved to another server live.",
+      "Second, Build on One Server, Run on Another: applications can designate a dedicated build server. Builds run inside a quota-limited BuildKit container (aethera-buildkit) with CPU and RAM caps, push the image to your configured GHCR, Docker Hub, or private registry namespace, and pull it onto the target worker server. Rollbacks pull the exact immutable registry reference on any node.",
+      "Third, Encrypted Private Network Mesh: Settings > Network enables a full-mesh WireGuard network (aethera0, 10.210.0.0/16 over UDP 51820) managed directly by the Go agents—where private keys never leave each server—or integrates with existing Tailscale (tailscale0) addresses. Published ports on databases and services can now bind strictly to the server's private mesh IP or loopback, keeping databases completely off the public internet while remaining reachable from apps on other servers.",
+      "Fourth, Pull Request Previews & 0.2.1 Diagnostics: opening or updating a GitHub Pull Request or GitLab Merge Request automatically deploys an isolated preview environment at pr-<number>-<app>.<base>, posts and updates a live status comment on the PR, injects preview-only variables, blocks untrusted forks by default, and tears everything down when merged or closed. Patch 0.2.1 also brings live streaming output for docker compose build/up and detailed per-service exit diagnostics when a Compose project fails to start.",
+    ],
+  },
+  {
+    slug: "introducing-aethera-forge",
+    title: "Introducing Aethera Forge 0.1 (Beta): Self-Hosted Infrastructure, Reimagined",
+    date: "October 28, 2026",
+    author: "Mihai M. (Turn One)",
+    readTime: "5 min read",
+    category: "Announcements",
+    excerpt:
+      "Why we built Aethera Forge for Turn One's production cut-over from Coolify: .NET 10 control plane, outbound mTLS Go agents, AEB1 encrypted S3/R2 backups, and first-try deployments.",
+    content: [
+      "For years, developers have faced a false dichotomy: either surrender your architecture and pay recurring per-seat fees to cloud PaaS providers, or spend weekends fighting fragile shell scripts, manual reverse proxies, and broken SSH connections.",
+      "Aethera Forge was born out of our real requirements at Turn One. We needed an orchestration platform that felt as fast and deliberate as modern developer clouds, but ran entirely on our own Linux servers.",
+      "In Release 0.1 (beta), Aethera ships everything needed for the production cut-over from Coolify: one-line installation with automatic local agent enrollment, first-try deployments from Git, Dockerfiles, and repository Docker Compose files, automatic sslip.io and wildcard domains, and Cloudflare DNS-01 wildcard certificates.",
+      "Day-2 operations are first-class: streaming client-side encrypted backups (AEB1 AES-256-GCM) to Cloudflare R2 or S3 for PostgreSQL, MongoDB, MySQL/MariaDB, Redis, volumes, and Aethera's own database; SMTP and Resend email notifications plus signed webhooks with 6-hour open-alert reminders; and Coolify-style scheduled cron tasks executed safely inside containers via typed container.exec RPCs.",
+    ],
+  },
+  {
+    slug: "why-we-replaced-ssh-with-mtls",
+    title: "Why We Replaced Root SSH with Outbound-Only mTLS Go Agents",
+    date: "October 2026",
+    author: "Mihai M. (Turn One)",
+    readTime: "7 min read",
+    category: "Architecture",
+    excerpt:
+      "Most self-hosted deployment platforms execute arbitrary root bash commands over inbound SSH ports. Here is why Aethera uses outbound-only Go agents with internal mutual TLS and a strict command allowlist.",
+    content: [
+      "When designing an infrastructure orchestrator, the most common temptation is to rely on SSH. It requires no agent installation—just prompt the user for an SSH private key and run bash commands remotely.",
+      "However, in production, SSH-based control planes introduce severe liabilities: you must expose port 22 on every worker node, manage root key rotation, deal with network timeouts during large image builds, and grant the control plane arbitrary host shell execution.",
+      "In Aethera Forge, worker nodes run a static Go 1.24 binary as a hardened systemd service (with SSH kept only as an optional fallback transport). Upon enrollment with a single-use join token and pinned CA SHA-256 fingerprint, the agent initiates an outbound gRPC stream over mutual TLS (mTLS) on port 9443.",
+      "Because the connection is outbound-only, worker servers only need outbound access to the control plane. Furthermore, the agent only executes strictly typed, allowlisted Protocol Buffer commands—and enforces its own local policy (/etc/aethera/agent.yaml) such as confining host bind mounts to /var/lib/aethera.",
+    ],
+  },
+  {
+    slug: "migrating-from-coolify-to-aethera",
+    title: "Zero-Downtime Migration from Coolify to Aethera Forge",
+    date: "October 2026",
+    author: "Mihai M. (Turn One)",
+    readTime: "6 min read",
+    category: "Engineering",
+    excerpt:
+      "A practical side-by-side methodology for moving production workloads from Coolify to Aethera Forge with Cloudflare DNS-01 pre-cutover certificates and a 7-day rollback window.",
+    content: [
+      "Migrating production workloads between deployment platforms should never be a leap of faith. The safest approach is bringing Aethera up side-by-side on a second VPS rather than attempting an in-place cut-over.",
+      "We designed and verified this migration playbook against Turn One's production stack: frontend web apps, T1API (production and dev), documentation and status sites, PostgreSQL, MongoDB, Redis, InfluxDB, Grafana, and Prometheus.",
+      "By configuring a Cloudflare DNS-01 API token in Aethera, Traefik can issue Let's Encrypt production and wildcard certificates before DNS is switched—while traffic still points to Coolify. Every application is verified first on automatic sslip.io or temporary wildcard domains, scheduled R2 backups are tested with a restore into a new service, and DNS is switched last after a final database dump.",
+      "Keep the old Coolify server untouched for a week as an instant DNS rollback, then wipe it and join it to Aethera as your second server over the WireGuard private mesh.",
+    ],
+  },
+];
