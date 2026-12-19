@@ -74,3 +74,7 @@ Blog posts live in [src/lib/blog-data.ts](src/lib/blog-data.ts).
 Product claims, versions and screenshots should match the latest [Aethera Forge release](https://github.com/MihaiM21/Aethera-Forge/releases). Check them when Forge ships a new version.
 
 Screenshots must come from test data only. This repository is public: never commit real hostnames, IP addresses, tokens or `.env` files.
+
+## License
+
+Apache-2.0, see [`LICENSE`](LICENSE). The Aethera name and logo (in [`public/`](public)) identify the project; please do not use them to suggest your fork is the official one.
