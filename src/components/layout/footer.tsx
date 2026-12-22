@@ -12,7 +12,7 @@ export function Footer() {
       <div className="border-b border-border/60 py-2.5 px-4 sm:px-6 lg:px-8 text-xs font-mono text-muted-foreground flex flex-wrap items-center justify-between gap-4 max-w-7xl mx-auto">
         <div className="flex items-center gap-2">
           <StatusDot tone="brand" live />
-          <span>Aethera Engine: v0.2.1 (beta) · Open Source Core</span>
+          <span>Aethera Engine: v0.2.5 (beta) · Open Source Core</span>
         </div>
         <div className="flex items-center gap-4 text-2xs uppercase tracking-wider">
           <span>Self-Hosted</span>

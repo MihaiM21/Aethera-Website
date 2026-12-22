@@ -5,7 +5,7 @@ import { CodeBlock } from "@/components/aethera/code-block";
 
 export const metadata = {
   title: "Migrating from Coolify · Zero Downtime Guide",
-  description: "Step-by-step playbook for migrating your Coolify infrastructure to Aethera Forge v0.2.1 side-by-side without downtime.",
+  description: "Step-by-step playbook for migrating your Coolify infrastructure to Aethera Forge v0.2.5 side-by-side without downtime.",
 };
 
 export default function MigrationDocPage() {

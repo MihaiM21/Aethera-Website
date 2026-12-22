@@ -62,7 +62,7 @@ export default function DocsLayout({
         <aside className="lg:col-span-3 border border-border bg-card/60 p-4 sm:p-5 backdrop-blur-xs lg:sticky lg:top-20 space-y-6">
           <div className="flex items-center justify-between border-b border-border pb-3">
             <span className="font-mono text-2xs uppercase tracking-widest text-lime">── QUICK DOCS</span>
-            <span className="font-mono text-2xs text-muted-foreground">v0.2.1</span>
+            <span className="font-mono text-2xs text-muted-foreground">v0.2.5</span>
           </div>
 
           <nav className="space-y-6">

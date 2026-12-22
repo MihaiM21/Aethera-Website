@@ -12,7 +12,7 @@ export default function ServersDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>FLEET &amp; MESH INFRASTRUCTURE · v0.2.1</Eyebrow>
+        <Eyebrow>FLEET &amp; MESH INFRASTRUCTURE · v0.2.5</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Multi-Server Placement, WireGuard Mesh &amp; Agents
         </h1>

@@ -95,7 +95,7 @@ export function Navbar() {
           >
             <Github className="size-3.5" />
             <span>GitHub</span>
-            <span className="text-lime border-l border-border pl-1.5 ml-0.5">v0.2.1 · beta</span>
+            <span className="text-lime border-l border-border pl-1.5 ml-0.5">v0.2.5 · beta</span>
           </a>
 
           {/* Theme Toggle */}

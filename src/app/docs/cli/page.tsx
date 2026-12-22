@@ -37,6 +37,10 @@ const CLI_COMMANDS = [
     desc: "Generates and prints a new random password for the user (or reads one from standard input with `--stdin`), clears any login lockout, and revokes active sessions.",
   },
   {
+    cmd: "sudo aethera reset-2fa <email>",
+    desc: "Resets two-factor authentication (TOTP) for a locked-out user, clears any login lockout, signs out active sessions, and keeps their password unchanged.",
+  },
+  {
     cmd: "aethera backup-decrypt <in.aeb> <out.dump>",
     desc: "Decrypts an AEB1-encrypted control-plane database backup downloaded from an S3/R2 backup destination using the installation's master key in `/opt/aethera/.env`. The output file can then be passed to `aethera restore`.",
   },
@@ -93,6 +97,9 @@ sudo aethera update
 # Reset a locked-out or forgotten owner password
 sudo aethera reset-password you@example.com
 printf '%s\\n' 'new-passphrase-12-plus-chars' | sudo aethera reset-password you@example.com --stdin
+
+# Reset 2FA for a locked-out user (keeps password)
+sudo aethera reset-2fa you@example.com
 
 # Decrypt an S3/R2 control-plane backup (.aeb) and restore it
 aethera backup-decrypt backup.pgdump.aeb backup.dump

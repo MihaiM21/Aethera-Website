@@ -11,7 +11,7 @@ export default function DeploymentsDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>DEPLOYMENT ENGINE · v0.2.1</Eyebrow>
+        <Eyebrow>DEPLOYMENT ENGINE · v0.2.5</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           The 9-Stage Pipeline &amp; Rollbacks
         </h1>
@@ -46,6 +46,31 @@ export default function DeploymentsDocPage() {
             <strong className="text-foreground">Instant Image Rollbacks:</strong> Every successful deployment records its immutable image digest or
             build registry tag (<code className="font-mono">&lt;registry&gt;/&lt;namespace&gt;/&lt;slug&gt;:&lt;deployment-id&gt;</code>) and
             configuration snapshot. Weekly server pruning preserves rollback images, and remote-build rollbacks can pull the stored tag onto any server.
+          </p>
+        </div>
+      </section>
+
+      <section className="space-y-4 border-t border-border pt-8">
+        <h2 className="text-xl font-bold text-foreground">Pinned Image-Tag CI Deploys (v0.2.4+)</h2>
+        <div className="border border-border bg-card/60 p-6 space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          <p>
+            For Docker image source applications, <code className="font-mono text-foreground">POST /api/v1/applications/&#123;id&#125;/deployments</code>{" "}
+            accepts an optional <code className="font-mono text-foreground">imageTag</code> (a tag, <code className="font-mono">sha256:</code> digest,
+            or full reference of the app&apos;s own image). The deployment records that exact image so rollbacks re-run it while leaving the
+            configured tag unchanged. Non-image sources return <code className="font-mono">422 image_tag.not_image_source</code>. Pass an optional{" "}
+            <code className="font-mono text-foreground">reason</code> string to record why the deploy was triggered in the audit log.
+          </p>
+        </div>
+      </section>
+
+      <section className="space-y-4 border-t border-border pt-8">
+        <h2 className="text-xl font-bold text-foreground">&ldquo;Redeploy to Apply&rdquo; Prompt (v0.2.5+)</h2>
+        <div className="border border-border bg-card/60 p-6 space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          <p>
+            After saving settings that only take effect on the next deployment—ports, environment variables, volumes, domains, service version,
+            resource limits, priority, strategy, restart policy, health check, Docker image tag/pull policy, or custom labels—the UI asks
+            whether to redeploy <em>Later</em> or <em>Redeploy now</em>. For services, the prompt notes that open connections drop during
+            redeploy while volume data is kept.
           </p>
         </div>
       </section>

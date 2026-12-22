@@ -10,7 +10,7 @@ import { CodeBlock } from "@/components/aethera/code-block";
 
 export const metadata = {
   title: "Get Started · Up and Running in 5 Minutes",
-  description: "Step-by-step setup guide for installing Aethera Forge v0.2.1 on your Linux VPS or dedicated server.",
+  description: "Step-by-step setup guide for installing Aethera Forge v0.2.5 on your Linux VPS or dedicated server.",
 };
 
 const STEPS = [
@@ -88,7 +88,7 @@ export default function GetStartedPage() {
     <div className="py-12 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       {/* Header */}
       <div className="space-y-4">
-        <Eyebrow>QUICKSTART GUIDE · v0.2.1 BETA</Eyebrow>
+        <Eyebrow>QUICKSTART GUIDE · v0.2.5 BETA</Eyebrow>
         <h1 className="text-4xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Deploy Aethera Forge in 5 minutes.
         </h1>
@@ -103,7 +103,7 @@ export default function GetStartedPage() {
         <AlertTriangle className="size-5 text-warning shrink-0 mt-0.5" />
         <div className="space-y-1 text-xs">
           <h3 className="font-bold text-foreground font-mono uppercase">
-            Beta Status (v0.2.1) &amp; Master Key Backup
+            Beta Status (v0.2.5) &amp; Master Key Backup
           </h3>
           <p className="text-muted-foreground leading-relaxed">
             Aethera 0.2 is feature-complete beta software tested on real production workloads. Always copy{" "}

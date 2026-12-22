@@ -42,7 +42,7 @@ const TEMPLATE_SERVICES = [
   { name: "MongoDB", category: "Document Store", icon: Database, note: "mongodump --archive --gzip backups" },
   { name: "MySQL", category: "Relational DB", icon: Database, note: "Single-transaction dump & restore" },
   { name: "MariaDB", category: "Relational DB", icon: Database, note: "Transactional mariadb-dump support" },
-  { name: "MinIO", category: "S3 Object Store", icon: Boxes, note: "Self-hosted S3-compatible storage" },
+  { name: "MinIO (PGSTY Silo)", category: "S3 Object Store", icon: Boxes, note: "pgsty/silo maintained community build" },
   { name: "Grafana", category: "Observability UI", icon: Layers, note: "Auto-assigned HTTP domain route" },
   { name: "Prometheus", category: "Metrics Engine", icon: Cpu, note: "Bind-mount config under /var/lib/aethera" },
   { name: "InfluxDB 2", category: "Time-Series DB", icon: Database, note: "High-throughput telemetry storage" },
@@ -61,10 +61,10 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <Eyebrow>SELF-HOSTED INFRASTRUCTURE</Eyebrow>
                   <Link
-                    href="/blog/aethera-0-2-multi-server-mesh-previews"
+                    href="/blog/aethera-0-2-5-two-factor-ci-deploys"
                     className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-2xs font-mono border border-lime/40 bg-lime/10 text-lime hover:bg-lime/15 transition-colors"
                   >
-                    <span>NEW: v0.2.1 Beta · Multi-Server, WireGuard Mesh &amp; PR Previews</span>
+                    <span>NEW: v0.2.5 Beta · 2FA, Pinned CI Deploys &amp; Redeploy Prompts</span>
                     <ArrowRight className="size-3" />
                   </Link>
                 </div>
@@ -131,7 +131,7 @@ export default function HomePage() {
             {/* Hero Right: Boot terminal simulation */}
             <div className="lg:col-span-5">
               <FadeIn delay={0.3} direction="left">
-                <TerminalCard path="aethera://boot" label="v0.2.1" className="w-full">
+                <TerminalCard path="aethera://boot" label="v0.2.5" className="w-full">
                   <div className="p-4 sm:p-5 space-y-4">
                     <div className="border-b border-border/80 pb-3">
                       <div className="flex items-center justify-between font-mono text-2xs text-muted-foreground">
@@ -351,12 +351,14 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="border border-border bg-card/80 p-6 space-y-3">
               <Lock className="size-5 text-lime" />
-              <h3 className="text-lg font-semibold text-foreground">Client-Side Encrypted Backups</h3>
+              <h3 className="text-lg font-semibold text-foreground">Encrypted Backups &amp; TOTP 2FA</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Database dumps and volume archives are encrypted on the server before upload using the chunked
-                AEB1 format (AES-256-GCM + HKDF-SHA256 derived from your master key). Restore into the same or a new service to verify.
+                AEB1 format (AES-256-GCM + HKDF-SHA256 derived from your master key). UI sign-ins support TOTP
+                two-factor authentication with recovery codes, optional org-wide enforcement, and{" "}
+                <code className="font-mono">sudo aethera reset-2fa</code> for recovery.
               </p>
-              <div className="pt-2 font-mono text-2xs text-lime">── AEB1 · Cloudflare R2 &amp; S3</div>
+              <div className="pt-2 font-mono text-2xs text-lime">── AEB1 · TOTP 2FA &amp; Org Policy</div>
             </div>
 
             <div className="border border-border bg-card/80 p-6 space-y-3">
@@ -391,7 +393,7 @@ export default function HomePage() {
               One command. Your server. Complete freedom.
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto">
-              Install Aethera Forge v0.2.1 (beta) on any Linux server—it sets up Docker, PostgreSQL, Redis, the control plane, and auto-connects the local agent.
+              Install Aethera Forge v0.2.5 (beta) on any Linux server—it sets up Docker, PostgreSQL, Redis, the control plane, and auto-connects the local agent.
             </p>
           </div>
 
@@ -424,7 +426,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 px-6 py-3 font-mono text-xs uppercase tracking-wider border border-border hover:border-lime/40 bg-card hover:bg-card/80 text-foreground transition-colors duration-150"
             >
               <Github className="size-4" />
-              <span>View on GitHub (v0.2.1)</span>
+              <span>View on GitHub (v0.2.5)</span>
             </a>
           </div>
         </div>

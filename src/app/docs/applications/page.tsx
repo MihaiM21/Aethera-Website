@@ -13,7 +13,7 @@ export default function ApplicationsDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>APPLICATION WORKLOADS · v0.2.1</Eyebrow>
+        <Eyebrow>APPLICATION WORKLOADS · v0.2.5</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Applications, Compose &amp; PR Previews
         </h1>
@@ -74,7 +74,10 @@ export default function ApplicationsDocPage() {
           <h2 className="text-xl font-bold text-foreground">Flexible Runtime Engines</h2>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
             Deploy static websites (default port 80), Nixpacks-detected repositories (default port 3000), or pre-built images from GHCR,
-            Docker Hub, or private registries (always pulling fresh tags on redeploy).
+            Docker Hub, or private registries (always pulling fresh tags on redeploy). Since v0.2.2, applications also support a custom
+            logo and description, and since v0.2.5 saving settings that only take effect on the next deployment (ports, env vars, volumes,
+            domains, resource limits, priority, strategy, restart policy, health check, image tag/pull policy, or custom labels) prompts you
+            with <em>Later</em> or <em>Redeploy now</em>.
           </p>
         </div>
       </section>

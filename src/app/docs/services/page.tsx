@@ -15,14 +15,14 @@ const TEMPLATES = [
   { name: "Redis 7", backup: "AOF enabled by default; optional redis-cli --rdb tar.gz snapshot" },
   { name: "InfluxDB 2", backup: "Named volume archive (tar.gz via read-only helper container)" },
   { name: "Grafana & Prometheus", backup: "Named volume archive; Grafana gets an automatic HTTP domain" },
-  { name: "MinIO Object Storage", backup: "S3-compatible object storage with named data volume" },
+  { name: "MinIO Object Storage (PGSTY Silo)", backup: "pgsty/silo RELEASE.2026-11-12T00-00-00Z · S3-compatible object storage with /data volume" },
 ];
 
 export default function ServicesDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>DATA SERVICES &amp; BACKUPS · v0.2.1</Eyebrow>
+        <Eyebrow>DATA SERVICES &amp; BACKUPS · v0.2.5</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Service Templates &amp; Encrypted S3/R2 Backups
         </h1>
@@ -47,6 +47,9 @@ export default function ServicesDocPage() {
           <code className="font-mono text-foreground">postgres:5432</code>, <code className="font-mono text-foreground">redis:6379</code>).
           Across multiple servers, publish the port with scope <strong>Private network</strong> so apps on other servers connect via{" "}
           <code className="font-mono text-lime">&lt;server-mesh-ip&gt;:&lt;port&gt;</code> without exposing the database to the internet.
+          As of v0.2.3, the MinIO template uses <code className="font-mono text-foreground">pgsty/silo</code> (PGSTY Silo, the maintained
+          community build with web console) pinned to <code className="font-mono text-foreground">RELEASE.2026-11-12T00-00-00Z</code>;
+          existing MinIO services can switch the image and redeploy while keeping <code className="font-mono">/data</code>.
         </p>
       </section>
 

@@ -11,6 +11,24 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "aethera-0-2-5-two-factor-ci-deploys",
+    title: "Aethera Forge 0.2.2–0.2.5: Two-Factor Auth, Pinned CI Deploys & Redeploy Prompts",
+    date: "December 18, 2026",
+    author: "Mihai M. (Turn One)",
+    readTime: "5 min read",
+    category: "Releases",
+    excerpt:
+      "Four updates since v0.2.1 bring TOTP two-factor authentication with org-wide enforcement, pinned image-tag CI deploys, redeploy prompts for settings changes, PGSTY Silo for MinIO, and ASP.NET Core 10.0.16 security fixes.",
+    content: [
+      "Between November 7 and December 18, 2026, Aethera Forge shipped four releases (v0.2.2 through v0.2.5) focused on account security, CI/CD reliability, clearer day-to-day UI feedback, and upstream dependency hardening.",
+      "v0.2.2 (November 7, 2026) added application logos and descriptions so teams can identify and document workloads at a glance across projects and dashboards.",
+      "v0.2.3 (November 21, 2026) updated the MinIO service template after minio/minio stopped being published on Docker Hub and quay.io. The template now uses PGSTY Silo (pgsty/silo), the maintained community build of the MinIO server with web console, pinned to RELEASE.2026-11-12T00-00-00Z. The start command, MINIO_* environment variables, ports, /data volume, and health check are unchanged—existing services can switch the image and redeploy while keeping /data. This release also fixed deleting a server failing with 409 during an agent heartbeat and enforced a deadlock-free lock order (returning 409 server.busy if busy).",
+      "v0.2.4 (November 27, 2026) introduced TOTP two-factor authentication (2FA) for UI sign-ins using any authenticator app (1Password, Bitwarden, Google Authenticator, etc.). Users enable it in Settings > Account with QR code setup and 10 one-time recovery codes; secrets are encrypted under the master key, wrong codes count toward account lockout, and codes are rate-limited and single-use. Owners can require 2FA organization-wide in Settings > Members (members without 2FA land on the setup screen, the members list shows 2fa / no 2fa, and API tokens stay unaffected so CI keeps deploying). For locked-out users, the host command sudo aethera reset-2fa <email> clears 2FA and lockout while signing out sessions and keeping the password. On the API side, POST /auth/login returns 401 auth.two_factor_required with a challenge completed via POST /auth/login/two-factor, and GET /auth/me adds twoFactorEnabled and twoFactorEnrolmentRequired. All 2FA enrolment, toggle, recovery code, org policy, and host reset events are recorded in the audit log.",
+      "v0.2.4 also added pinned image-tag CI deploys: POST /api/v1/applications/{id}/deployments accepts imageTag (a tag, sha256: digest, or full reference of the app's own image) for Docker image source apps. Each deployment records that exact image so rollbacks re-run it while leaving the configured tag unchanged. Invalid sources return 422 image_tag.not_image_source, and an optional reason field is recorded in the audit log.",
+      "v0.2.5 (December 18, 2026) added a 'Redeploy to apply' prompt after saving settings that only take effect on the next deployment—ports, env vars, volumes, domains, service version, resource limits, priority, strategy, restart policy, health check, Docker image tag/pull policy, and custom labels—offering Later or Redeploy now (and noting for services that open connections drop while volume data is kept). It also fixed the copy button to work inside dialogs (such as Reveal env var) and over plain HTTP, reporting 'Copied' only when text was actually selected. Finally, ASP.NET Core and EF Core were bumped from 10.0.15 to 10.0.16 (fixing GHSA-47j5-f64q-w7xc and GHSA-fq9x-gv3c-8fxr), alongside updates to Scalar.AspNetCore 3.4.3, Docker CLI 29 in the updater, gopsutil 4.26.11 in the agent, Npgsql EF Core 10.0.4, StackExchange.Redis 3.5.0, AWS SDK S3 4.1.4, and lucide-react 1.86.",
+    ],
+  },
+  {
     slug: "aethera-0-2-multi-server-mesh-previews",
     title: "Aethera Forge 0.2: Multi-Server Placement, WireGuard Mesh & PR Previews",
     date: "October 31, 2026",

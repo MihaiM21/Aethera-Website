@@ -27,7 +27,7 @@ import { CodeBlock } from "@/components/aethera/code-block";
 export const metadata = {
   title: "Features · Complete Infrastructure Toolkit",
   description:
-    "Comprehensive breakdown of Aethera Forge v0.2.1 capabilities: sources, builds, PR previews, multi-server placement, WireGuard mesh, S3/R2 backups, and alerts.",
+    "Comprehensive breakdown of Aethera Forge v0.2.5 capabilities: sources, pinned CI deploys, PR previews, multi-server placement, WireGuard mesh, S3/R2 backups, TOTP 2FA, and alerts.",
 };
 
 const SOURCES = [
@@ -75,7 +75,7 @@ export default function FeaturesPage() {
     <div className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
       {/* Page Header */}
       <div className="max-w-3xl space-y-4">
-        <Eyebrow>FEATURE SPECIFICATION · v0.2.1 BETA</Eyebrow>
+        <Eyebrow>FEATURE SPECIFICATION · v0.2.5 BETA</Eyebrow>
         <h1 className="text-4xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Engineered for complete infrastructure autonomy.
         </h1>
@@ -115,6 +115,39 @@ export default function FeaturesPage() {
               </div>
             );
           })}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="border border-border bg-card/80 p-5 space-y-2">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-lime">
+              Pinned Image-Tag CI Deploys
+            </h4>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <code className="font-mono text-foreground">POST /api/v1/applications/&#123;id&#125;/deployments</code>{" "}
+              accepts <code className="font-mono text-foreground">imageTag</code> (tag, <code className="font-mono">sha256:</code>{" "}
+              digest, or full image reference) for Docker image apps without modifying the configured tag, plus an
+              optional <code className="font-mono text-foreground">reason</code> recorded in the audit log.
+            </p>
+          </div>
+          <div className="border border-border bg-card/80 p-5 space-y-2">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-lime">
+              &ldquo;Redeploy to Apply&rdquo; Prompt
+            </h4>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              After saving settings that only take effect on the next deploy (ports, env vars, volumes, domains,
+              resource limits, priority, strategy, health check, image tag, labels), the UI prompts <em>Later</em>{" "}
+              or <em>Redeploy now</em>.
+            </p>
+          </div>
+          <div className="border border-border bg-card/80 p-5 space-y-2">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-lime">
+              App Logos &amp; Descriptions
+            </h4>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Give applications a custom logo and description so teams can recognize workloads immediately across
+              projects and dashboards (added in v0.2.2).
+            </p>
+          </div>
         </div>
       </section>
 
@@ -330,6 +363,21 @@ traefik.http.services.core-app.loadbalancer.server.port=5033 # Auto-detected fro
             <div className="border border-border bg-card/60 p-6 space-y-3">
               <div className="flex items-center gap-2 text-lime font-mono text-xs">
                 <Shield className="size-4" />
+                <span>TOTP Two-Factor Authentication &amp; Org Policy</span>
+              </div>
+              <h3 className="text-lg font-semibold text-foreground">Authenticator 2FA &amp; Host Recovery</h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Protect UI sign-ins with TOTP 2FA (1Password, Bitwarden, Google Authenticator, etc.), QR setup, and 10
+                one-time recovery codes encrypted under the master key. Owners can require 2FA org-wide in{" "}
+                <strong>Settings &gt; Members</strong> (API tokens stay unaffected so CI keeps deploying). Recover
+                locked-out users with <code className="font-mono">sudo aethera reset-2fa &lt;email&gt;</code>; all
+                2FA events are audited.
+              </p>
+            </div>
+
+            <div className="border border-border bg-card/60 p-6 space-y-3">
+              <div className="flex items-center gap-2 text-lime font-mono text-xs">
+                <Shield className="size-4" />
                 <span>Strict Agent Policy &amp; Self-Updating Stack</span>
               </div>
               <h3 className="text-lg font-semibold text-foreground">Host Confinement &amp; Rollback Updates</h3>
@@ -366,7 +414,7 @@ traefik.http.services.core-app.loadbalancer.server.port=5033 # Auto-detected fro
         <div>
           <h3 className="text-xl font-bold text-foreground">Ready to take control of your servers?</h3>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            Follow the quickstart guide to install Aethera Forge v0.2.1 on a Linux VPS in minutes.
+            Follow the quickstart guide to install Aethera Forge v0.2.5 on a Linux VPS in minutes.
           </p>
         </div>
         <Link

@@ -12,7 +12,7 @@ export default function SecretsDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>SECRETS, ALERTS &amp; CRON · v0.2.1</Eyebrow>
+        <Eyebrow>SECRETS, ALERTS &amp; CRON · v0.2.5</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Secrets, Notifications &amp; Scheduled Tasks
         </h1>
@@ -21,6 +21,30 @@ export default function SecretsDocPage() {
           automate container cron jobs, and monitor your fleet with deduplicated email and webhook alerts.
         </p>
       </div>
+
+      <section className="space-y-4 border-t border-border pt-8">
+        <h2 className="text-xl font-bold text-foreground">Two-Factor Authentication (TOTP)</h2>
+        <div className="border border-border bg-card/60 p-6 space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          <p>
+            Enable TOTP 2FA for UI sign-ins under <strong>Settings &gt; Account</strong> using any authenticator app (1Password, Bitwarden,
+            Google Authenticator, etc.). Setup provides a QR code and 10 one-time recovery codes; secrets are encrypted under{" "}
+            <code className="font-mono">AETHERA_MASTER_KEY</code>, wrong codes count toward account lockout, and codes are rate-limited and single-use.
+          </p>
+          <p>
+            Owners can require 2FA organization-wide in <strong>Settings &gt; Members</strong> (members without 2FA land on the setup screen;
+            the members list shows <code className="font-mono">2fa</code> / <code className="font-mono">no 2fa</code>). API tokens are unaffected
+            so CI keeps deploying. To recover a locked-out user from the host, run{" "}
+            <code className="font-mono text-foreground">sudo aethera reset-2fa &lt;email&gt;</code> (clears lockout, signs out sessions, keeps password).
+          </p>
+          <p>
+            On the API, <code className="font-mono">POST /auth/login</code> responds with <code className="font-mono">401 auth.two_factor_required</code>{" "}
+            and a <code className="font-mono">challenge</code> completed via <code className="font-mono">POST /auth/login/two-factor</code>;{" "}
+            <code className="font-mono">GET /auth/me</code> adds <code className="font-mono">twoFactorEnabled</code> and{" "}
+            <code className="font-mono">twoFactorEnrolmentRequired</code>. Enrolment, on/off toggles, recovery code use, new recovery codes,
+            org policy changes, and host resets are all recorded in the audit log.
+          </p>
+        </div>
+      </section>
 
       <section className="space-y-4 border-t border-border pt-8">
         <h2 className="text-xl font-bold text-foreground">Encrypted Secrets &amp; Preview-Only Variables</h2>
