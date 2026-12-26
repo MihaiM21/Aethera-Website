@@ -61,10 +61,10 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <Eyebrow>SELF-HOSTED INFRASTRUCTURE</Eyebrow>
                   <Link
-                    href="/blog/aethera-0-2-5-two-factor-ci-deploys"
+                    href="/blog/aethera-0-4-github-app-terminal-coolify-import"
                     className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-2xs font-mono border border-lime/40 bg-lime/10 text-lime hover:bg-lime/15 transition-colors"
                   >
-                    <span>NEW: v0.2.5 Beta · 2FA, Pinned CI Deploys &amp; Redeploy Prompts</span>
+                    <span>NEW: v0.4.0 Beta · GitHub App, Web Terminal &amp; Coolify Import</span>
                     <ArrowRight className="size-3" />
                   </Link>
                 </div>
@@ -131,7 +131,7 @@ export default function HomePage() {
             {/* Hero Right: Boot terminal simulation */}
             <div className="lg:col-span-5">
               <FadeIn delay={0.3} direction="left">
-                <TerminalCard path="aethera://boot" label="v0.2.5" className="w-full">
+                <TerminalCard path="aethera://boot" label="v0.4.0" className="w-full">
                   <div className="p-4 sm:p-5 space-y-4">
                     <div className="border-b border-border/80 pb-3">
                       <div className="flex items-center justify-between font-mono text-2xs text-muted-foreground">
@@ -219,7 +219,7 @@ export default function HomePage() {
             <NumberedCard
               index="04"
               title="Pull Request Previews"
-              description="Every GitHub PR or GitLab MR gets an isolated preview deployment (pr-N-app), live status comments on the PR, preview-only variables, fork protection, and automatic teardown on close."
+              description="Every GitHub PR or GitLab MR gets an isolated preview deployment (pr-N-app) without production secrets or networks by default, with status comments on the PR, preview-only variables, fork protection, and automatic teardown on close."
             />
             <NumberedCard
               index="05"
@@ -234,7 +234,7 @@ export default function HomePage() {
             <NumberedCard
               index="07"
               title="Alerts & Scheduled Cron Tasks"
-              description="Email notifications (SMTP or Resend) and signed webhooks with deduplication and 6h reminders. Run scheduled cron tasks safely inside containers via typed container.exec RPCs."
+              description="Email (SMTP or Resend), Discord, Slack, Telegram and signed webhooks with deduplication and 6h reminders. Run scheduled cron tasks safely inside containers via typed container.exec RPCs."
             />
             <NumberedCard
               index="08"
@@ -393,7 +393,7 @@ export default function HomePage() {
               One command. Your server. Complete freedom.
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto">
-              Install Aethera Forge v0.2.5 (beta) on any Linux server—it sets up Docker, PostgreSQL, Redis, the control plane, and auto-connects the local agent.
+              Install Aethera Forge v0.4.0 (beta) on any Linux server—it sets up Docker, PostgreSQL, Redis, the control plane, and auto-connects the local agent.
             </p>
           </div>
 
@@ -426,7 +426,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 px-6 py-3 font-mono text-xs uppercase tracking-wider border border-border hover:border-lime/40 bg-card hover:bg-card/80 text-foreground transition-colors duration-150"
             >
               <Github className="size-4" />
-              <span>View on GitHub (v0.2.5)</span>
+              <span>View on GitHub (v0.4.0)</span>
             </a>
           </div>
         </div>

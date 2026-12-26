@@ -22,7 +22,7 @@ export default function ServicesDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>DATA SERVICES &amp; BACKUPS · v0.2.5</Eyebrow>
+        <Eyebrow>DATA SERVICES &amp; BACKUPS · v0.4.0</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Service Templates &amp; Encrypted S3/R2 Backups
         </h1>

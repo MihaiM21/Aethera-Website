@@ -5,7 +5,7 @@ import { CodeBlock } from "@/components/aethera/code-block";
 
 export const metadata = {
   title: "Migrating from Coolify · Zero Downtime Guide",
-  description: "Step-by-step playbook for migrating your Coolify infrastructure to Aethera Forge v0.2.5 side-by-side without downtime.",
+  description: "Step-by-step playbook for migrating your Coolify infrastructure to Aethera Forge v0.4.0 side-by-side without downtime.",
 };
 
 export default function MigrationDocPage() {
@@ -69,6 +69,17 @@ export default function MigrationDocPage() {
         </div>
       </section>
 
+      <section className="space-y-4 border-t border-border pt-8">
+        <h2 className="text-xl font-bold text-foreground">Import the Applications (0.4)</h2>
+        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          Under <strong>Settings &gt; Import</strong>, give Aethera your Coolify address and an API token with{" "}
+          <code className="font-mono">read</code> and <code className="font-mono">read:sensitive</code>. You first see what would be
+          created and what cannot be carried over, then choose the applications and the server. Nothing is deployed and automatic
+          deploys stay off, so Coolify keeps serving. Services, databases, volumes, basic auth and custom options are not
+          imported: set them up by hand, and delete the token afterwards.
+        </p>
+      </section>
+
       {/* Migration Steps */}
       <section className="space-y-8 border-t border-border pt-8">
         <h2 className="text-xl font-bold text-foreground">5-Step Side-by-Side Playbook</h2>
@@ -90,8 +101,8 @@ export default function MigrationDocPage() {
             <span className="font-mono text-xs font-bold text-lime">STEP 2 · RECREATE SERVICES &amp; APPLICATIONS</span>
             <h3 className="text-lg font-bold text-foreground">Verify on Automatic `sslip.io` or Wildcard Domains</h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Create your services (PostgreSQL, MongoDB, Redis, InfluxDB, Grafana, Prometheus) and import your application <code className="font-mono">.env</code>{" "}
-              variables. Every app gets an automatic <code className="font-mono">&lt;slug&gt;-&lt;id&gt;.&lt;ip&gt;.sslip.io</code> domain so you can test the entire stack
+              Create your services (PostgreSQL, MongoDB, Redis, InfluxDB, Grafana, Prometheus), import your applications, and point
+              their variables at the new service names. Every app gets an automatic <code className="font-mono">&lt;slug&gt;-&lt;id&gt;.&lt;ip&gt;.sslip.io</code> domain so you can test the entire stack
               before touching production DNS. Set up your Cloudflare R2 backup policies and test restoring one backup into a new service.
             </p>
           </div>

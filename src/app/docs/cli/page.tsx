@@ -34,11 +34,23 @@ const CLI_COMMANDS = [
   },
   {
     cmd: "sudo aethera reset-password <email> [--stdin]",
-    desc: "Generates and prints a new random password for the user (or reads one from standard input with `--stdin`), clears any login lockout, and revokes active sessions.",
+    desc: "Generates and prints a new random password for the user (or reads one from standard input with `--stdin`), clears any login lockout, and revokes active sessions and API tokens.",
   },
   {
     cmd: "sudo aethera reset-2fa <email>",
     desc: "Resets two-factor authentication (TOTP) for a locked-out user, clears any login lockout, signs out active sessions, and keeps their password unchanged.",
+  },
+  {
+    cmd: "aethera doctor",
+    desc: "Diagnoses Docker, the stack, .env permissions, the master key, disk, backups and the gRPC port, and warns when first-run setup is open or the plain HTTP port is exposed.",
+  },
+  {
+    cmd: "aethera backup-verify <file>",
+    desc: "Checks that an AEB1 backup decrypts and authenticates with this installation's master key.",
+  },
+  {
+    cmd: "sudo aethera recover --kit <file> (--backup <file> | --from-s3)",
+    desc: "Restores the control plane from an encrypted Recovery Kit and a backup, local or from S3/R2.",
   },
   {
     cmd: "aethera backup-decrypt <in.aeb> <out.dump>",

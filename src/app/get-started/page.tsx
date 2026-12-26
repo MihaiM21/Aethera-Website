@@ -10,7 +10,7 @@ import { CodeBlock } from "@/components/aethera/code-block";
 
 export const metadata = {
   title: "Get Started · Up and Running in 5 Minutes",
-  description: "Step-by-step setup guide for installing Aethera Forge v0.2.5 on your Linux VPS or dedicated server.",
+  description: "Step-by-step setup guide for installing Aethera Forge v0.4.0 on your Linux VPS or dedicated server.",
 };
 
 const STEPS = [
@@ -36,7 +36,7 @@ const STEPS = [
   --host aethera.example.com \\
   --acme-email you@example.com`,
     notes:
-      "Creates /opt/aethera with docker-compose.yml and .env (mode 0600), generates the PostgreSQL password and AETHERA_MASTER_KEY, starts PostgreSQL 17, Redis 7, the control plane, the local host-networked agent, and installs /usr/local/bin/aethera.",
+      "Creates /opt/aethera with docker-compose.yml and .env (mode 0600), generates the PostgreSQL password, AETHERA_MASTER_KEY and a setup token (asked for when you register without --admin-email), starts PostgreSQL 17, Redis 7, the control plane, the local host-networked agent, and installs /usr/local/bin/aethera.",
   },
   {
     num: "03",
@@ -46,7 +46,7 @@ const STEPS = [
     details: [
       "Back up /opt/aethera/.env immediately (AETHERA_MASTER_KEY encrypts all secrets, internal CA, and S3/R2 backups)",
       "Go to Settings > System > Domain & HTTPS and enter your dashboard domain (or click sslip.io for zero-DNS setup) + Let's Encrypt email",
-      "Click Save and apply — Traefik routes your dashboard domain over HTTPS immediately while port 8080 remains open as a fallback",
+      "Click Save and apply — Traefik routes your dashboard domain over HTTPS immediately while port 8080 keeps listening (installed with --domain, only on 127.0.0.1)",
     ],
   },
   {
@@ -88,7 +88,7 @@ export default function GetStartedPage() {
     <div className="py-12 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       {/* Header */}
       <div className="space-y-4">
-        <Eyebrow>QUICKSTART GUIDE · v0.2.5 BETA</Eyebrow>
+        <Eyebrow>QUICKSTART GUIDE · v0.4.0 BETA</Eyebrow>
         <h1 className="text-4xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Deploy Aethera Forge in 5 minutes.
         </h1>
@@ -103,7 +103,7 @@ export default function GetStartedPage() {
         <AlertTriangle className="size-5 text-warning shrink-0 mt-0.5" />
         <div className="space-y-1 text-xs">
           <h3 className="font-bold text-foreground font-mono uppercase">
-            Beta Status (v0.2.5) &amp; Master Key Backup
+            Beta Status (v0.4.0) &amp; Master Key Backup
           </h3>
           <p className="text-muted-foreground leading-relaxed">
             Aethera 0.2 is feature-complete beta software tested on real production workloads. Always copy{" "}

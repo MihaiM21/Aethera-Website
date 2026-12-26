@@ -4,14 +4,14 @@ import { CodeBlock } from "@/components/aethera/code-block";
 
 export const metadata = {
   title: "5-Minute Quickstart · Aethera Forge Docs",
-  description: "Fast-track guide to running Aethera Forge v0.2.5 and deploying your first application.",
+  description: "Fast-track guide to running Aethera Forge v0.4.0 and deploying your first application.",
 };
 
 export default function QuickstartDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>FAST TRACK · v0.2.5</Eyebrow>
+        <Eyebrow>FAST TRACK · v0.4.0</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           5-Minute Quickstart
         </h1>

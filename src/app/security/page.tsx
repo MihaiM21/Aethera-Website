@@ -60,9 +60,9 @@ export default function SecurityPage() {
           </div>
           <h3 className="text-lg font-bold text-foreground">Typed Protobuf RPCs &amp; Bind Policy</h3>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            The Go agent only executes typed, allowlisted gRPC commands. Scheduled tasks run inside the target
-            workload&apos;s container namespace via <code className="font-mono">container.exec</code>—never a host shell—and
-            host bind mounts are restricted to <code className="font-mono">/var/lib/aethera</code> unless widened in local{" "}
+            The Go agent only executes typed, allowlisted gRPC commands. Scheduled tasks, deploy commands and the
+            administrator-only web terminal run inside a workload&apos;s container, never a host shell; a server can refuse the
+            terminal. Host bind mounts are restricted to <code className="font-mono">/var/lib/aethera</code> unless widened in local{" "}
             <code className="font-mono">/etc/aethera/agent.yaml</code>.
           </p>
         </div>
@@ -76,8 +76,9 @@ export default function SecurityPage() {
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
             Granular API tokens (<code className="font-mono">read</code>, <code className="font-mono">write</code>,{" "}
             <code className="font-mono">deploy</code>, <code className="font-mono">secrets:write</code>) and RBAC roles
-            protect sensitive operations. Pull request previews ignore untrusted forks by default and isolate containers,
-            volumes, and preview-only variables from production.
+            protect sensitive operations. Git and registry credentials are only sent to their own host. Pull request previews
+            ignore forks by default and get no production secrets or networks unless an administrator allows it for the
+            repository&apos;s own branches.
           </p>
         </div>
       </div>

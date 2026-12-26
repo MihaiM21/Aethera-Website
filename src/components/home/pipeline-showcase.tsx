@@ -47,7 +47,7 @@ const PIPELINE_DEMO_STEPS: (PipelineStep & { details: string; logs: string[] })[
     state: "success",
     details: "Selects target server from agent fleet. Verifies agent mTLS connection, CPU/RAM capacity, and disk headroom.",
     logs: [
-      "selecting target server: edge-fra-1 (agent v0.3.1)",
+      "selecting target server: edge-fra-1 (agent v0.4.0)",
       "agent mTLS handshake OK (latency: 18ms)",
       "capacity: RAM 62% free, Disk 84% free",
     ],

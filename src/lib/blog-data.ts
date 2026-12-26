@@ -11,6 +11,24 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "aethera-0-4-github-app-terminal-coolify-import",
+    title: "Aethera Forge 0.3 & 0.4: GitHub App, Web Terminal, Coolify Import and Safer Defaults",
+    date: "December 26, 2026",
+    author: "Mihai M. (Turn One)",
+    readTime: "5 min read",
+    category: "Releases",
+    excerpt:
+      "0.3.0 added disaster recovery and agent resilience. 0.4.0 adds an import from Coolify, a GitHub App, a web terminal, shared variables and deploy commands, and closes several security gaps.",
+    content: [
+      "Aethera Forge 0.3.0 (December 22, 2026) focused on getting back on your feet. It added an encrypted Recovery Kit with aethera recover, a restore verification drill, a dead-man's switch, agent failover across several control plane addresses, a local copy of the WireGuard mesh configuration, a disk guardrail on the agent, selective Compose redeploys, release channels and aethera doctor.",
+      "0.4.0 (December 26, 2026) closes the main gaps to Coolify. Settings > Import reads your Coolify installation, shows what it would create without changing anything, and then creates the applications you choose with their projects, settings and variables. Nothing is deployed and automatic deploys stay off. Services, databases and volumes are not imported.",
+      "A GitHub App now clones private repositories with a token limited to one repository and deploys on push without a webhook per repository. Administrators get a web terminal in running containers. Projects and environments have shared variables, applications can run commands before and after a deployment, watch paths limit which pushes deploy, and notifications reach Discord, Slack and Telegram.",
+      "The release also tightens security. Git and registry credentials are only sent to their own host, routing labels belong to Aethera, pull request previews no longer get production secrets or networks by default, and a new installation is closed by default with a setup token.",
+      "Before you update: update the control plane and the agents together, give generic Git credentials a host, and check that every image is on the host of its registry. Previews that need a database need a preview variable pointing at one. The full list is in the changelog on GitHub.",
+      "Aethera is still beta. The GitHub App, the web terminal and the Coolify import are new: try them on something that is not production first.",
+    ],
+  },
+  {
     slug: "aethera-0-2-5-two-factor-ci-deploys",
     title: "Aethera Forge 0.2.2–0.2.5: Two-Factor Auth, Pinned CI Deploys & Redeploy Prompts",
     date: "December 18, 2026",

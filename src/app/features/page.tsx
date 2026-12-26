@@ -27,7 +27,7 @@ import { CodeBlock } from "@/components/aethera/code-block";
 export const metadata = {
   title: "Features · Complete Infrastructure Toolkit",
   description:
-    "Comprehensive breakdown of Aethera Forge v0.2.5 capabilities: sources, pinned CI deploys, PR previews, multi-server placement, WireGuard mesh, S3/R2 backups, TOTP 2FA, and alerts.",
+    "Comprehensive breakdown of Aethera Forge v0.4.0 capabilities: sources, pinned CI deploys, PR previews, multi-server placement, WireGuard mesh, S3/R2 backups, TOTP 2FA, alerts, a GitHub App, a web terminal, shared variables, deploy commands and Coolify import.",
 };
 
 const SOURCES = [
@@ -48,7 +48,7 @@ const SOURCES = [
   },
   {
     title: "Pull Request Previews",
-    desc: "Every GitHub PR or GitLab MR deploys an isolated preview (pr-N-app) with PR status comments, preview-only variables, fork protection, and automatic teardown on close.",
+    desc: "Every GitHub PR or GitLab MR deploys an isolated preview (pr-N-app), without production secrets or networks by default, with PR status comments, preview-only variables, fork protection, and automatic teardown on close.",
     icon: GitPullRequest,
   },
   {
@@ -60,6 +60,33 @@ const SOURCES = [
     title: "Nixpacks & Static Sites",
     desc: "Zero-Dockerfile runtime detection or static site builds served via lightweight web containers with automatic EXPOSE port detection.",
     icon: RefreshCw,
+  },
+];
+
+const RECENT = [
+  {
+    title: "Import from Coolify",
+    desc: "Preview what will be created, then import applications with their projects, environments, settings and variables. Nothing is deployed. Services, databases and volumes are not imported.",
+  },
+  {
+    title: "GitHub App",
+    desc: "Private repositories, deploys on push and pull request previews without a webhook per repository, with tokens limited to one repository. github.com only.",
+  },
+  {
+    title: "Web Terminal",
+    desc: "A shell inside a running container for administrators, audited but not recorded. A server can refuse it with disable_terminal. There is no shell on the server itself.",
+  },
+  {
+    title: "Shared Variables & Deploy Commands",
+    desc: "Project and environment variables referenced as {{project.NAME}}, commands before and after a deployment (for example migrations), and watch paths for monorepos.",
+  },
+  {
+    title: "Chat Notifications",
+    desc: "Discord, Slack and Telegram channels next to email and signed webhooks. Webhook URLs and bot tokens are stored as secrets.",
+  },
+  {
+    title: "Resilience & Recovery",
+    desc: "An encrypted Recovery Kit with aethera recover, a restore verification drill, a dead-man's switch, agent failover across control plane addresses and aethera doctor.",
   },
 ];
 
@@ -75,12 +102,12 @@ export default function FeaturesPage() {
     <div className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
       {/* Page Header */}
       <div className="max-w-3xl space-y-4">
-        <Eyebrow>FEATURE SPECIFICATION · v0.2.5 BETA</Eyebrow>
+        <Eyebrow>FEATURE SPECIFICATION · v0.4.0 BETA</Eyebrow>
         <h1 className="text-4xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Engineered for complete infrastructure autonomy.
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          Aethera Forge pairs a .NET 10 control plane (PostgreSQL 17 + Redis 7) with static Go 1.24 server
+          Aethera Forge pairs a .NET 10 control plane (PostgreSQL 17 + Redis 7) with static Go server
           agents to deliver multi-server orchestration, encrypted private mesh networking, PR previews, and
           client-side encrypted S3/R2 backups.
         </p>
@@ -148,6 +175,25 @@ export default function FeaturesPage() {
               projects and dashboards (added in v0.2.2).
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* New in 0.3 and 0.4 */}
+      <section className="space-y-8 border-t border-border pt-12">
+        <div className="space-y-2">
+          <Eyebrow>NEW IN 0.3 &amp; 0.4</Eyebrow>
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+            Closer to Coolify, with safer defaults
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {RECENT.map((item) => (
+            <div key={item.title} className="border border-border bg-card/80 p-5 space-y-2">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-lime">{item.title}</h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -288,7 +334,7 @@ traefik.http.services.core-app.loadbalancer.server.port=5033 # Auto-detected fro
             Day-2 production operations built in
           </h2>
           <p className="text-sm text-muted-foreground max-w-3xl">
-            Back up databases and volumes with client-side encryption, receive deduplicated alerts over email or
+            Back up databases and volumes with client-side encryption, receive deduplicated alerts over email, chat or
             webhooks, and run scheduled cron tasks inside workload containers.
           </p>
         </div>
@@ -311,7 +357,7 @@ traefik.http.services.core-app.loadbalancer.server.port=5033 # Auto-detected fro
           <div className="border border-border bg-card/80 p-6 space-y-3">
             <div className="flex items-center gap-2 text-lime font-mono text-xs">
               <Bell className="size-4" />
-              <span>SMTP, Resend &amp; Signed Webhooks</span>
+              <span>Email, Discord, Slack, Telegram &amp; Webhooks</span>
             </div>
             <h3 className="text-lg font-semibold text-foreground">Notifications &amp; Alert Store</h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -414,7 +460,7 @@ traefik.http.services.core-app.loadbalancer.server.port=5033 # Auto-detected fro
         <div>
           <h3 className="text-xl font-bold text-foreground">Ready to take control of your servers?</h3>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            Follow the quickstart guide to install Aethera Forge v0.2.5 on a Linux VPS in minutes.
+            Follow the quickstart guide to install Aethera Forge v0.4.0 on a Linux VPS in minutes.
           </p>
         </div>
         <Link

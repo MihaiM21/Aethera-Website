@@ -5,19 +5,19 @@ import { Eyebrow } from "@/components/aethera/eyebrow";
 
 export const metadata = {
   title: "Docs Overview · Architecture & Quick Reference",
-  description: "Quick reference documentation for Aethera Forge v0.2.5 self-hosted infrastructure platform.",
+  description: "Quick reference documentation for Aethera Forge v0.4.0 self-hosted infrastructure platform.",
 };
 
 export default function DocsIndexPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>AETHERA FORGE · v0.2.5 DOCUMENTATION</Eyebrow>
+        <Eyebrow>AETHERA FORGE · v0.4.0 DOCUMENTATION</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Platform Architecture &amp; Quick Reference
         </h1>
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
-          Welcome to the technical overview for Aethera Forge v0.2.5 (beta). Explore how the .NET 10 control plane,
+          Welcome to the technical overview for Aethera Forge v0.4.0 (beta). Explore how the .NET 10 control plane,
           outbound mTLS Go 1.24 agents, WireGuard private mesh, PR preview engine, and encrypted S3/R2 backups fit together.
         </p>
       </div>
@@ -46,7 +46,7 @@ export default function DocsIndexPage() {
 
       {/* Architecture Overview Diagram Card */}
       <div className="border border-border bg-card/60 p-6 sm:p-8 space-y-6">
-        <h2 className="text-xl font-bold text-foreground">System Architecture (v0.2.5)</h2>
+        <h2 className="text-xl font-bold text-foreground">System Architecture (v0.4.0)</h2>
         <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed">
           Aethera consists of a centralized <strong className="text-foreground">Control Plane</strong> and one{" "}
           <strong className="text-foreground">Go Server Agent</strong> per managed host (including an auto-enrolled{" "}

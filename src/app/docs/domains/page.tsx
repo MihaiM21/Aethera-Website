@@ -11,7 +11,7 @@ export default function DomainsDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>NETWORKING &amp; INGRESS · v0.2.5</Eyebrow>
+        <Eyebrow>NETWORKING &amp; INGRESS · v0.4.0</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Domains, Cloudflare DNS-01 &amp; Proxy
         </h1>

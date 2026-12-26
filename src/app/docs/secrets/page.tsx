@@ -5,20 +5,20 @@ import { CodeBlock } from "@/components/aethera/code-block";
 export const metadata = {
   title: "Secrets, Notifications & Scheduled Tasks · Aethera Forge Docs",
   description:
-    "AES-256-GCM encrypted secrets, preview-only variables, SMTP/Resend email & webhook notifications, and container.exec scheduled tasks.",
+    "AES-256-GCM encrypted secrets, shared and preview-only variables, email, chat and webhook notifications, and container.exec scheduled tasks.",
 };
 
 export default function SecretsDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>SECRETS, ALERTS &amp; CRON · v0.2.5</Eyebrow>
+        <Eyebrow>SECRETS, ALERTS &amp; CRON · v0.4.0</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Secrets, Notifications &amp; Scheduled Tasks
         </h1>
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
           Protect production credentials with AES-256-GCM envelope encryption, isolate PR preview variables,
-          automate container cron jobs, and monitor your fleet with deduplicated email and webhook alerts.
+          automate container cron jobs, and monitor your fleet with deduplicated email, chat and webhook alerts.
         </p>
       </div>
 
@@ -55,6 +55,12 @@ export default function SecretsDocPage() {
             Values are masked in the UI and deployment logs, and revealing a secret requires the Administrator/Owner role (recorded in the audit log).
           </p>
           <p>
+            <strong>Shared variables</strong> of a project or an environment are used by referring to them with{" "}
+            <code className="font-mono">{"{{project.NAME}}"}</code> or <code className="font-mono">{"{{environment.NAME}}"}</code>.{" "}
+            <strong>Import .env</strong> stores the names you tick as secrets. Pull request previews do not get production secrets
+            unless an administrator turns that on.
+          </p>
+          <p>
             Variables can also be marked <strong>Preview only</strong>: they override regular variables of the same name inside Pull Request
             preview deployments (for example, pointing previews at a staging database or sandbox API key) while production deployments never see them.
           </p>
@@ -62,11 +68,12 @@ export default function SecretsDocPage() {
       </section>
 
       <section className="space-y-4 border-t border-border pt-8">
-        <h2 className="text-xl font-bold text-foreground">Email Notifications (SMTP / Resend) &amp; Signed Webhooks</h2>
+        <h2 className="text-xl font-bold text-foreground">Email, Chat &amp; Signed Webhook Notifications</h2>
         <div className="border border-border bg-card/60 p-6 space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           <p>
             In <strong>Settings &gt; Notifications</strong>, configure <strong>SMTP</strong>, <strong>Resend</strong>, or a signed{" "}
-            <strong>Webhook</strong> channel (<code className="font-mono">X-Aethera-Signature: sha256=&lt;hmac&gt;</code>) with per-event toggles for:
+            <strong>Webhook</strong> channel (<code className="font-mono">X-Aethera-Signature: sha256=&lt;hmac&gt;</code>), or <strong>Discord</strong>,{" "}
+            <strong>Slack</strong> and <strong>Telegram</strong>, with per-event toggles for:
           </p>
           <ul className="list-disc pl-5 space-y-1 font-mono text-xs">
             <li>Deployment, backup, and scheduled task failures (and optional successes)</li>

@@ -13,12 +13,12 @@ export default function ApplicationsDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>APPLICATION WORKLOADS · v0.2.5</Eyebrow>
+        <Eyebrow>APPLICATION WORKLOADS · v0.4.0</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Applications, Compose &amp; PR Previews
         </h1>
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
-          Deploy from Git (public, token, or SSH deploy key), pre-built images, or Docker Compose files—with
+          Deploy from Git (public, token, SSH deploy key, or a GitHub App), pre-built images, or Docker Compose files—with
           automatic <code className="font-mono">EXPOSE</code> port discovery and isolated Pull Request preview environments.
         </p>
       </div>
@@ -62,7 +62,8 @@ export default function ApplicationsDocPage() {
             targeting your app&apos;s branch deploys an isolated copy at <code className="font-mono">pr-&lt;number&gt;-&lt;app&gt;.&lt;base&gt;</code>
             with its own containers and named volumes (<code className="font-mono">&lt;slug&gt;-pr-&lt;n&gt;</code>), posts and edits a live status
             comment on the PR (when using a Git token credential), applies <strong>Preview-only</strong> environment variables, ignores forks by
-            default for secret safety, and tears down automatically when closed or merged.
+            default, and tears down automatically when closed or merged. By default a preview gets no production secrets and does
+            not join the application&apos;s networks; an administrator can change that for the repository&apos;s own branches.
           </p>
         </div>
 
@@ -80,6 +81,25 @@ export default function ApplicationsDocPage() {
             with <em>Later</em> or <em>Redeploy now</em>.
           </p>
         </div>
+      </section>
+
+      <section className="space-y-4 border-t border-border pt-8">
+        <h2 className="text-xl font-bold text-foreground">GitHub App (0.4)</h2>
+        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          Connect it under <strong>Settings &gt; Git credentials &gt; Connect GitHub</strong>, install it on your repositories and pick
+          one when you create the application. It clones private repositories with a token limited to that one repository,
+          deploys on push and previews pull requests without a webhook per repository. It needs a public dashboard domain and
+          works with github.com only.
+        </p>
+      </section>
+
+      <section className="space-y-4 border-t border-border pt-8">
+        <h2 className="text-xl font-bold text-foreground">Web Terminal (0.4)</h2>
+        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          Administrators get a shell in a running container from the <strong>Terminal</strong> tab. It is limited in number and
+          time, audited but not recorded, and a server can refuse it with{" "}
+          <code className="font-mono">disable_terminal: true</code> in <code className="font-mono">agent.yaml</code>.
+        </p>
       </section>
 
       <section className="space-y-4 border-t border-border pt-8">

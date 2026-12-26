@@ -5,16 +5,17 @@ import { CodeBlock } from "@/components/aethera/code-block";
 
 export const metadata = {
   title: "Installation Guide · Aethera Forge Docs",
-  description: "Comprehensive installation instructions, system requirements, port configuration, and installer options for Aethera Forge v0.2.5.",
+  description: "Comprehensive installation instructions, system requirements, port configuration, and installer options for Aethera Forge v0.4.0.",
 };
 
 const OPTIONS = [
   { flag: "--dir <path>", env: "AETHERA_DIR", defaultVal: "/opt/aethera", desc: "Installation directory on the host" },
-  { flag: "--version <v>", env: "AETHERA_VERSION", defaultVal: "latest", desc: "Release to install (e.g. 0.2.5, v0.2.5, 0.1.0-rc.1)" },
+  { flag: "--version <v>", env: "AETHERA_VERSION", defaultVal: "latest", desc: "Release to install (e.g. 0.4.0, v0.4.0, 0.1.0-rc.1)" },
   { flag: "--host <name-or-ip>", env: "AETHERA_PUBLIC_HOST", defaultVal: "detected public IP", desc: "Address remote servers dial on port 9443 (names the mTLS gateway cert)" },
   { flag: "--domain <name>", env: "AETHERA_DOMAIN", defaultVal: "none", desc: "Serve the web UI on https://<name> through Aethera's proxy" },
   { flag: "--acme-email <email>", env: "AETHERA_ACME_EMAIL", defaultVal: "none", desc: "Let's Encrypt account email (required for HTTPS certificate issuance)" },
   { flag: "--admin-email <email>", env: "AETHERA_ADMIN_EMAIL", defaultVal: "none", desc: "First owner email (password generated and printed once if --admin-password omitted)" },
+  { flag: "--expose-http", env: "AETHERA_EXPOSE_HTTP=1", defaultVal: "off", desc: "With --domain, keep the plain HTTP port 8080 open to the network" },
   { flag: "--from-source [ref]", env: "—", defaultVal: "off", desc: "Build images directly from the Git repository instead of pulling GHCR release images" },
   { flag: "--no-agent", env: "AETHERA_AUTO_LOCAL_SERVER=false", defaultVal: "false", desc: "Do not start or auto-enroll the local agent for this machine" },
   { flag: "--http-port <p>", env: "AETHERA_HTTP_PORT", defaultVal: "8080", desc: "Host port for UI and REST API" },
@@ -25,13 +26,13 @@ export default function InstallationDocPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <Eyebrow>INSTALLATION GUIDE · v0.2.5</Eyebrow>
+        <Eyebrow>INSTALLATION GUIDE · v0.4.0</Eyebrow>
         <h1 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-foreground">
           Installing Aethera Forge
         </h1>
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
           Aethera is a control plane (.NET 10 API and static Next.js UI, PostgreSQL 17, Redis 7, updater) plus one
-          Go 1.24 agent per managed server. The installer sets up the control plane and automatically enrolls an
+          Go agent per managed server. The installer sets up the control plane and automatically enrolls an
           agent for the same machine (<code className="font-mono">local</code>, roles <code className="font-mono">master</code> +{" "}
           <code className="font-mono">build</code>).
         </p>
@@ -71,7 +72,7 @@ export default function InstallationDocPage() {
           <div className="border border-border bg-card/80 p-4 font-mono">
             <span className="text-xs text-lime font-bold">PORT 8080</span>
             <h3 className="text-sm font-semibold text-foreground mt-1">Web UI &amp; REST API</h3>
-            <p className="text-2xs text-muted-foreground mt-1">Initial sign-in and fallback access; put a domain in front via Settings &gt; System.</p>
+            <p className="text-2xs text-muted-foreground mt-1">Plain HTTP. A new installation with a domain, an owner and the local agent listens on 127.0.0.1 only.</p>
           </div>
           <div className="border border-border bg-card/80 p-4 font-mono">
             <span className="text-xs text-lime font-bold">PORT 9443</span>
@@ -117,17 +118,36 @@ export default function InstallationDocPage() {
         </div>
       </section>
 
-      {/* Upgrading from 0.1 to 0.2.x */}
       <section className="space-y-4 border-t border-border pt-8">
-        <h2 className="text-xl font-bold text-foreground">Upgrading from 0.1 to 0.2.5</h2>
+        <h2 className="text-xl font-bold text-foreground">Closed by Default (0.4)</h2>
+        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          Until the first owner exists, a new installation asks for the <strong>setup token</strong> the installer prints
+          (<code className="font-mono">AETHERA_SETUP_TOKEN</code>). With <code className="font-mono">--domain</code>,{" "}
+          <code className="font-mono">--admin-email</code> and the local agent, port 8080 listens on{" "}
+          <code className="font-mono">127.0.0.1</code> only and the UI is served on your domain. Existing installations are not
+          changed; <code className="font-mono">aethera doctor</code> says when the port is still open.
+        </p>
+      </section>
+
+      {/* Upgrading */}
+      <section className="space-y-4 border-t border-border pt-8">
+        <h2 className="text-xl font-bold text-foreground">Upgrading</h2>
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
           Release 0.2 updates the Compose stack itself (adding <code className="font-mono">NET_ADMIN</code> for the WireGuard mesh and proxy network aliases).
-          When upgrading from 0.1, run the installer once with <code className="font-mono">--version 0.2.5</code> (it preserves <code className="font-mono">.env</code> and all data).
+          When upgrading from 0.1, run the installer once with <code className="font-mono">--version 0.4.0</code> (it preserves <code className="font-mono">.env</code> and all data).
           From 0.2.0 onwards, <code className="font-mono">aethera update</code> and the UI update button automatically fetch the new release&apos;s compose file:
         </p>
         <CodeBlock
-          code="curl -fsSL https://github.com/MihaiM21/aethera-forge/releases/download/v0.2.5/install.sh | sudo bash -s -- --version 0.2.5"
+          code="curl -fsSL https://github.com/MihaiM21/aethera-forge/releases/download/v0.4.0/install.sh | sudo bash -s -- --version 0.4.0"
         />
+      </section>
+
+      <section className="space-y-4">
+        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          <strong className="text-foreground">Before updating to 0.4:</strong> update the control plane and the agents together.
+          A generic Git credential needs a host before it works again, an image must be on the host of its registry, and pull
+          request previews no longer get the application&apos;s secrets and networks.
+        </p>
       </section>
 
       {/* Options Table */}

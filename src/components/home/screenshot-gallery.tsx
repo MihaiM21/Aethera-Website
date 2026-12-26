@@ -148,7 +148,7 @@ export function ScreenshotGallery() {
               <span className="size-1.5 rounded-full bg-success animate-pulse inline-block" />
               <span>mTLS Connected</span>
             </span>
-            <span className="font-mono text-lime border-l border-border pl-2.5">v0.2.5 · beta</span>
+            <span className="font-mono text-lime border-l border-border pl-2.5">v0.4.0 · beta</span>
           </div>
         </div>
 
